@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For N=0 the range contains only zero, and its factor 1+1 gives the source value 2.",
+      "clause": "A369673-product",
+      "conclusion": "The defined natural number is the inclusive product in OEIS A369673 %N, used in all four assertions.",
+      "definitions": "Finset.range (N + 1) contains both endpoints. Each factor is the sum of natural powers 2^k and 2^(N-k).",
+      "dependencies": "OEIS %N fixes the product and %O fixes the zero offset. Mathlib implements the finite natural product.",
+      "hypotheses": "Each admissible k satisfies k ≤ N, so the natural subtraction computes the ordinary nonnegative exponent.",
+      "nonvacuity": "Every range contains N+1 terms, and every factor is a sum of positive powers of two.",
+      "quantifiers": "The product is defined for every natural N and runs over every integer k from zero through N.",
+      "scope_and_credit": "The product is Hanna’s base-two sequence. Kotešovec’s general-base asymptotic has a separate attribution and scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factorial at zero is 1 and thus has order zero. The product value a(0)=2 has order zero as well.",
+      "clause": "five-adic-order",
+      "conclusion": "Casting the order to the integers preserves its value and gives the arithmetic type used in the valuation equalities.",
+      "definitions": "For the prime 5, padicValNat 5 gives the exponent of the highest power of 5 dividing the positive argument.",
+      "dependencies": "The highest-power wording occurs in OEIS %C. Mathlib supplies padicValNat and the natural-to-integer cast.",
+      "hypotheses": "The products have positive factors and the factorials are positive for every natural index.",
+      "nonvacuity": "The product and factorial arguments exist at every natural index and none is zero.",
+      "quantifiers": "The source order is defined for all positive integers m and used on positive natural arguments in Lean.",
+      "scope_and_credit": "The fixed prime is 5 as in Hanna’s conjectures. The archive lists other primes only as a research direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 both factorials equal one, both orders vanish, and b(0)=0.",
+      "clause": "A127428-value",
+      "conclusion": "The signed order difference preserves the larger factorial as the first operand and the smaller as the second.",
+      "definitions": "Lean casts both valuations to integers before subtracting the order of (5n)! from that of (10n)!.",
+      "dependencies": "The OEIS conjectures name A127428. The archive’s lines 24–26 and fixed upstream lines 64–66 record its factorial formula.",
+      "hypotheses": "Both factorial arguments are natural numbers. Their factorials are positive, including at n=0.",
+      "nonvacuity": "At n=1 the factorial valuations are two and one respectively, so b(1)=1.",
+      "quantifiers": "The auxiliary sequence is defined at each natural n and is used at n in C.3 and at n+1 in C.4.",
+      "scope_and_credit": "A127428 supplies the auxiliary sequence. Hanna proposed the identities relating it to A369673.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton product gives a(0)=2. The zero factorial gives b(0)=0. C.4 at n=0 uses a(2) and b(1).",
+      "clause": "natural-index-and-arithmetic",
+      "conclusion": "The target implements these conventions through its natural binders, product, square predicate and integer equalities.",
+      "definitions": "IsSquare on ℕ gives a natural square witness, and the casts and auxiliary value put the valuation equalities in ℤ.",
+      "dependencies": "OEIS A369673 %O specifies offset zero and %e explicitly lists a(0)=2. The auxiliary difference uses Mathlib arithmetic.",
+      "hypotheses": "The domains are unbounded and include both endpoints of each product. Nat.factorial zero equals one.",
+      "nonvacuity": "Zero belongs to every index domain and the product and factorial definitions give positive arguments at zero.",
+      "quantifiers": "The frozen assumptions explicitly count zero. Each of the four Lean binders ranges over all natural numbers.",
+      "scope_and_credit": "The conventions apply to the four Hanna conjectures and spell out their source domain and arithmetic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N=0, the product is 2 and 4 divides zero, so both sides of the equivalence are false.",
+      "clause": "C.1",
+      "conclusion": "The biconditional matches the source iff: a(N) is square exactly when 4 does not divide N.",
+      "definitions": "IsSquare is natural squareness and the right side is negated divisibility of N by 4.",
+      "dependencies": "The assertion uses A369673 and Mathlib natural square and divisibility predicates.",
+      "hypotheses": "The equivalence is unconditional over ℕ, so both directions include positive indices and zero.",
+      "nonvacuity": "The first two examples realize both outcomes. The value 2 is nonsquare and 9 is square.",
+      "quantifiers": "For every natural N including zero the assertion concerns a(N), the product at the original index.",
+      "scope_and_credit": "Hanna’s C.1 appears at OEIS %C line 163 and is the first conjunct of the frozen target and of the later fixed theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 it concerns a(1)=9, which the source lists and which is not divisible by 5.",
+      "clause": "C.2",
+      "conclusion": "The assertion excludes divisibility by 5 at every odd index and preserves which term is the dividend.",
+      "definitions": "The Lean relation is negated natural divisibility with divisor 5 and dividend a(2n+1).",
+      "dependencies": "This clause depends on A369673 and natural divisibility, independently of the auxiliary valuation sequence.",
+      "hypotheses": "The only parameter domain is ℕ, in agreement with the source’s explicit n ≥ 0.",
+      "nonvacuity": "Every natural n selects an actual term. The term at index one gives the initial concrete instance.",
+      "quantifiers": "Each natural n, starting at zero, gives an index 2n+1. These are exactly the positive odd indices.",
+      "scope_and_credit": "Hanna’s C.2 appears at OEIS %C line 166 and is the second conjunct of the frozen target and of the later fixed theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0, a(0)=2 and b(0)=0, so both sides of the equality are zero.",
+      "clause": "C.3",
+      "conclusion": "The equality preserves the multiplier 2 and the unshifted auxiliary index b(n).",
+      "definitions": "The left side is the prime-5 order of the product cast to ℤ and the right side is twice the signed A127428 value.",
+      "dependencies": "The identity uses both OEIS sequences as defined above and the prime-5 valuation on positive arguments.",
+      "hypotheses": "All n in ℕ are included, and the product argument of the valuation is positive for each of them.",
+      "nonvacuity": "The progression gives actual sequence indices 0, 4, 8 and onward for the whole natural domain.",
+      "quantifiers": "For every natural n starting at zero, the product is taken at 4n and the auxiliary sequence at n.",
+      "scope_and_credit": "Hanna’s C.3 appears at OEIS %C line 169 and is the third conjunct, for the index class zero modulo four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0, the source example a(2)=100 has order 2 and b(1)=1 makes the right side 2.",
+      "clause": "C.4",
+      "conclusion": "The equality preserves +2 in the product index, +1 in the auxiliary index, and the coefficient 2.",
+      "definitions": "The left side is the prime-5 order cast to ℤ and the right side doubles the integer A127428 value at the successor.",
+      "dependencies": "The assertion uses the same inclusive product and factorial valuation difference with the source’s distinct shifted indices.",
+      "hypotheses": "All n in ℕ are included. The product and both factorials defining the auxiliary term are positive.",
+      "nonvacuity": "The first instance distinguishes the required b(1)=1 from b(0)=0, so the successor shift affects the statement.",
+      "quantifiers": "For every natural n starting at zero, the product index is 4n+2 and the auxiliary index is n+1.",
+      "scope_and_credit": "Hanna’s C.4 appears at OEIS %C line 172 and is the last conjunct, for the index class two modulo four.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0f9ebadb7e99a574239cd43cccf373ee432a0fdcd057ed182dc769fd68c3f88b",
+  "repository": "lean4human/L4H-20261210-113603-FB32-hanna-a369673-squares-and-five-adic-valuations",
+  "reviewer_operation": "site-review-mhyTaWJ9vKwvF9QFVU1PovYJSAIZPxylj0Mf5g4F5gI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS revision has one %C block explicitly headed Conjectures and enumerates C.1 through C.4. The frozen manuscript preserves the inclusive product, positive-argument valuation, auxiliary difference and zero-index conventions. Each conjecture becomes its own universal conjunct with the original indices, arithmetic and relations. C.1 preserves both directions of the iff. Kotešovec’s general-base and base-two asymptotics are neighboring attributed assertions. The cross-reference list and the archive’s research directions add no further conjectures to the source block.",
+  "source_digest": "03a7d45b74d4bcbc06261b72aea951b4b9ae0074958f84a915481e3e88672006",
+  "target_id": "proposition"
+}

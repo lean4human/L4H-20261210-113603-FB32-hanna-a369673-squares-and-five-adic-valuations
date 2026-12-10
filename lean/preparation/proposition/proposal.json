@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every nonnegative integer $n$, define the OEIS A369673 term\n$$\na(n)=\\prod_{k=0}^{n}\\bigl(2^k+2^{n-k}\\bigr).\n$$",
+      "id": "A369673-product",
+      "lean_fragment": "def hannaA369673Product (N : ℕ) : ℕ :=\n  ∏ k ∈ Finset.range (N + 1), ((2 : ℕ) ^ k + 2 ^ (N - k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $v_5(m)$ for the exponent of the highest power of $5$ dividing a positive integer $m$. The auxiliary sequence OEIS A127428 is",
+      "id": "five-adic-order",
+      "lean_fragment": "(∀ n : ℕ, (padicValNat 5 (hannaA369673Product (4 * n)) : ℤ) = 2 * hannaA127428Value n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $v_5(m)$ for the exponent of the highest power of $5$ dividing a positive integer $m$. The auxiliary sequence OEIS A127428 is\n$$\nb(n)=v_5\\bigl((10n)!\\bigr)-v_5\\bigl((5n)!\\bigr).\n$$",
+      "id": "A127428-value",
+      "lean_fragment": "def hannaA127428Value (n : ℕ) : ℤ :=\n  (padicValNat 5 (Nat.factorial (10 * n)) : ℤ) -\n    (padicValNat 5 (Nat.factorial (5 * n)) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All indices range over $\\mathbb N=\\{0,1,2,\\ldots\\}$. The product includes both endpoints, so in particular $a(0)=2$. Squareness is in the natural numbers. The subtraction defining $b(n)$ is in $\\mathbb Z$, with $0!=1$.",
+      "id": "natural-index-and-arithmetic",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∀ N : ℕ, IsSquare (hannaA369673Product N) ↔ ¬ (4 : ℕ) ∣ N) ∧\n  (∀ n : ℕ, ¬ (5 : ℕ) ∣ hannaA369673Product (2 * n + 1)) ∧\n  (∀ n : ℕ, (padicValNat 5 (hannaA369673Product (4 * n)) : ℤ) = 2 * hannaA127428Value n) ∧\n  (∀ n : ℕ, (padicValNat 5 (hannaA369673Product (4 * n + 2)) : ℤ) = 2 * hannaA127428Value (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "**(C.1)** $a(n)$ is a perfect square if and only if $4\\nmid n$.",
+      "id": "C.1",
+      "lean_fragment": "(∀ N : ℕ, IsSquare (hannaA369673Product N) ↔ ¬ (4 : ℕ) ∣ N) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "**(C.2)** $5\\nmid a(2n+1)$.",
+      "id": "C.2",
+      "lean_fragment": "(∀ n : ℕ, ¬ (5 : ℕ) ∣ hannaA369673Product (2 * n + 1)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "**(C.3)** $v_5\\bigl(a(4n)\\bigr)=2b(n)$.",
+      "id": "C.3",
+      "lean_fragment": "(∀ n : ℕ, (padicValNat 5 (hannaA369673Product (4 * n)) : ℤ) = 2 * hannaA127428Value n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "**(C.4)** $v_5\\bigl(a(4n+2)\\bigr)=2b(n+1)$.",
+      "id": "C.4",
+      "lean_fragment": "(∀ n : ℕ, (padicValNat 5 (hannaA369673Product (4 * n + 2)) : ℤ) = 2 * hannaA127428Value (n + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5af7008f3702e531cf30aae246cbcdec73eb6ed0",
+  "reading": {
+    "en": {
+      "contribution": "The four assertions classify squareness at every natural index and give the exact 5-adic order in the odd class and both even residue classes, using a factorial order difference in the even cases.",
+      "credit": "Paul D. Hanna posed (C.1)–(C.4) in OEIS A369673 in 2024. OEIS A127428 supplies the auxiliary sequence. TrureTuring later proved all four in the separately cited fixed Lean declaration.",
+      "motivation": "Hanna asks when a symmetric product of powers of two is a square and how much of the prime 5 divides each product term.",
+      "statement": "For every nonnegative integer $n$, define the OEIS A369673 term\n$$\na(n)=\\prod_{k=0}^{n}\\bigl(2^k+2^{n-k}\\bigr).\n$$\nWrite $v_5(m)$ for the exponent of the highest power of $5$ dividing a positive integer $m$. The auxiliary sequence OEIS A127428 is\n$$\nb(n)=v_5\\bigl((10n)!\\bigr)-v_5\\bigl((5n)!\\bigr).\n$$\n\nHanna conjectured that all four assertions hold for every nonnegative integer $n$.\n\n**(C.1)** $a(n)$ is a perfect square if and only if $4\\nmid n$.\n\n**(C.2)** $5\\nmid a(2n+1)$.\n\n**(C.3)** $v_5\\bigl(a(4n)\\bigr)=2b(n)$.\n\n**(C.4)** $v_5\\bigl(a(4n+2)\\bigr)=2b(n+1)$.",
+      "title": "Hanna’s square and 5-adic valuation conjectures for OEIS A369673"
+    },
+    "zh": {
+      "contribution": "四条猜想对所有自然数下标判定是否为完全平方数，并确定奇数下标及两个偶数剩余类的 5 进赋值。偶数情形用两个阶乘的赋值之差表示。",
+      "credit": "Paul D. Hanna 于 2024 年在 OEIS A369673 提出（C.1）至（C.4）。OEIS A127428 提供辅助数列。另列的固定 Lean 声明记录 TrureTuring 后来对四条猜想的完整证明。",
+      "motivation": "Hanna 考察由二的幂构成的对称有限乘积，询问哪些项是完全平方数，以及每一项含有多少个因子 5。",
+      "statement": "对每个非负整数 $n$，定义 OEIS A369673 的第 $n$ 项\n$$\na(n)=\\prod_{k=0}^{n}\\bigl(2^k+2^{n-k}\\bigr).\n$$\n对正整数 $m$，记 $v_5(m)$ 为能整除 $m$ 的最高 $5$ 的幂的指数。辅助数列 OEIS A127428 定义为\n$$\nb(n)=v_5\\bigl((10n)!\\bigr)-v_5\\bigl((5n)!\\bigr).\n$$\n\nHanna 猜想，对每个非负整数 $n$，以下四条均成立。\n\n**(C.1)** $a(n)$ 是完全平方数，当且仅当 $4\\nmid n$。\n\n**(C.2)** $5\\nmid a(2n+1)$。\n\n**(C.3)** $v_5\\bigl(a(4n)\\bigr)=2b(n)$。\n\n**(C.4)** $v_5\\bigl(a(4n+2)\\bigr)=2b(n+1)$。",
+      "title": "Hanna 关于 OEIS A369673 的完全平方数与 5 进赋值猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-113603-FB32-hanna-a369673-squares-and-five-adic-valuations",
+  "review_scope": {
+    "boundary_cases": "The product at zero has a single factor and equals 2. Both factorials at zero are 1, giving b(0)=0. The C.2, C.3 and C.4 product indices at n=0 are respectively 1, 0 and 2.",
+    "correspondence": {
+      "conclusion": "The four assertions give a square biconditional, nondivisibility by 5 at odd indices, and exact 5-adic orders 2b(n) at 4n and 2b(n+1) at 4n+2.",
+      "correspondence": "Finset.range (N+1) includes 0 through N. IsSquare and negated natural divisibility preserve the first two assertions. The padicValNat casts preserve the orders and put the differences and equalities in ℤ.",
+      "definitions": "The finite product uses natural numbers and includes both endpoints. On positive arguments the 5-adic order is the exponent of the highest dividing power of 5. A127428 is the signed factorial order difference.",
+      "hypotheses": "Each clause ranges over the natural indices starting at zero with no additional hypothesis. All products and factorials passed to the valuation are positive.",
+      "reviewer": "site-review-mhyTaWJ9vKwvF9QFVU1PovYJSAIZPxylj0Mf5g4F5gI",
+      "scope": "The conjunction comprises all four Hanna conjectures from this revision. The adjacent asymptotics by Kotešovec and the archive’s general-base and other-prime directions are separate from this package.",
+      "source_statement": "OEIS A369673 internal revision #21 gives the inclusive product in %N and lists conjectures (C.1)–(C.4) in %C. The index offset is zero in %O, and C.3 and C.4 name A127428."
+    },
+    "dependencies": "The source supplies the product in %N, the zero offset in %O and the reference to A127428. The archive records the auxiliary definition and the fixed TrureTuring declaration supplies proof credit.",
+    "domains": "Indices, products and square roots use natural numbers. The valuation arguments are positive natural numbers, and the differences and equalities of valuations use integers.",
+    "nonvacuity": "All four natural domains contain zero. The source examples a(0)=2, a(1)=9 and a(2)=100 give concrete instances and show the two outcomes of the square classification.",
+    "preparer": "site-publication-5af7008f3702e531cf30aae246cbcdec73eb6ed0",
+    "reviewer": "site-review-mhyTaWJ9vKwvF9QFVU1PovYJSAIZPxylj0Mf5g4F5gI",
+    "source_sha256": "03a7d45b74d4bcbc06261b72aea951b4b9ae0074958f84a915481e3e88672006",
+    "target_digest": "48f402610670e721cbcd788579649195cdd49283dad4a5c67609c9c61cf01538"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A369673, internal revision #21 (8 February 2024), COMMENTS (%C), conjectures (C.1)–(C.4). The product and index offset are in %N and %O.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed (C.1)–(C.4) in OEIS A369673. OEIS A127428 supplies the auxiliary sequence. TrureTuring later recorded a Lean proof covering all four conjectures at the cited fixed declaration.",
+    "revision": "5af7008f3702e531cf30aae246cbcdec73eb6ed0",
+    "sha256": "03a7d45b74d4bcbc06261b72aea951b4b9ae0074958f84a915481e3e88672006"
+  },
+  "source_digest": "03a7d45b74d4bcbc06261b72aea951b4b9ae0074958f84a915481e3e88672006",
+  "sources": {
+    "README.md": {
+      "sha256": "03a7d45b74d4bcbc06261b72aea951b4b9ae0074958f84a915481e3e88672006"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef hannaA369673Product (N : ℕ) : ℕ :=\n  ∏ k ∈ Finset.range (N + 1), ((2 : ℕ) ^ k + 2 ^ (N - k))\n\ndef hannaA127428Value (n : ℕ) : ℤ :=\n  (padicValNat 5 (Nat.factorial (10 * n)) : ℤ) -\n    (padicValNat 5 (Nat.factorial (5 * n)) : ℤ)\n\ndef wishpool_target_prop : Prop :=\n  (∀ N : ℕ, IsSquare (hannaA369673Product N) ↔ ¬ (4 : ℕ) ∣ N) ∧\n  (∀ n : ℕ, ¬ (5 : ℕ) ∣ hannaA369673Product (2 * n + 1)) ∧\n  (∀ n : ℕ, (padicValNat 5 (hannaA369673Product (4 * n)) : ℤ) = 2 * hannaA127428Value n) ∧\n  (∀ n : ℕ, (padicValNat 5 (hannaA369673Product (4 * n + 2)) : ℤ) = 2 * hannaA127428Value (n + 1))\n",
+    "state": "preparing",
+    "target_digest": "48f402610670e721cbcd788579649195cdd49283dad4a5c67609c9c61cf01538"
+  },
+  "target_id": "proposition"
+}

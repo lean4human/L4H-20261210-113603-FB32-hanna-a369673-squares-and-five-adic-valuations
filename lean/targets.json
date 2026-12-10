@@ -24,6 +24,30 @@
           "value": "这四条命题完整刻画哪些乘积项是完全平方数，并确定每一项所含的因子 5 的指数，其中偶数下标的赋值由阶乘赋值之差给出。"
         }
       },
+      "review": {
+        "boundary_cases": "The product at zero has a single factor and equals 2. Both factorials at zero are 1, giving b(0)=0. The C.2, C.3 and C.4 product indices at n=0 are respectively 1, 0 and 2.",
+        "correspondence": {
+          "conclusion": "The four assertions give a square biconditional, nondivisibility by 5 at odd indices, and exact 5-adic orders 2b(n) at 4n and 2b(n+1) at 4n+2.",
+          "correspondence": "Finset.range (N+1) includes 0 through N. IsSquare and negated natural divisibility preserve the first two assertions. The padicValNat casts preserve the orders and put the differences and equalities in ℤ.",
+          "definitions": "The finite product uses natural numbers and includes both endpoints. On positive arguments the 5-adic order is the exponent of the highest dividing power of 5. A127428 is the signed factorial order difference.",
+          "hypotheses": "Each clause ranges over the natural indices starting at zero with no additional hypothesis. All products and factorials passed to the valuation are positive.",
+          "reviewer": "site-review-mhyTaWJ9vKwvF9QFVU1PovYJSAIZPxylj0Mf5g4F5gI",
+          "scope": "The conjunction comprises all four Hanna conjectures from this revision. The adjacent asymptotics by Kotešovec and the archive’s general-base and other-prime directions are separate from this package.",
+          "source_statement": "OEIS A369673 internal revision #21 gives the inclusive product in %N and lists conjectures (C.1)–(C.4) in %C. The index offset is zero in %O, and C.3 and C.4 name A127428."
+        },
+        "dependencies": "The source supplies the product in %N, the zero offset in %O and the reference to A127428. The archive records the auxiliary definition and the fixed TrureTuring declaration supplies proof credit.",
+        "domains": "Indices, products and square roots use natural numbers. The valuation arguments are positive natural numbers, and the differences and equalities of valuations use integers.",
+        "evidence": {
+          "audit_sha256": "46cb01e88565fbedcfa7433493e089ca1395de6ce58858917cf8831c6078389d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0f9ebadb7e99a574239cd43cccf373ee432a0fdcd057ed182dc769fd68c3f88b"
+        },
+        "nonvacuity": "All four natural domains contain zero. The source examples a(0)=2, a(1)=9 and a(2)=100 give concrete instances and show the two outcomes of the square classification.",
+        "preparer": "site-publication-5af7008f3702e531cf30aae246cbcdec73eb6ed0",
+        "reviewer": "site-review-mhyTaWJ9vKwvF9QFVU1PovYJSAIZPxylj0Mf5g4F5gI",
+        "source_sha256": "03a7d45b74d4bcbc06261b72aea951b4b9ae0074958f84a915481e3e88672006",
+        "target_digest": "48f402610670e721cbcd788579649195cdd49283dad4a5c67609c9c61cf01538"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "5af7008f3702e531cf30aae246cbcdec73eb6ed0",
         "sha256": "03a7d45b74d4bcbc06261b72aea951b4b9ae0074958f84a915481e3e88672006"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "48f402610670e721cbcd788579649195cdd49283dad4a5c67609c9c61cf01538"
     }
   }
